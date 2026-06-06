@@ -1,5 +1,4 @@
 class TweetsController < ApplicationController
-     before_action :authenticate_user!, only: [:new, :create, :edit, :update, :destroy]
   def after_sign_in_path_for(resource)
     tweets_path
   end

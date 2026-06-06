@@ -59,6 +59,8 @@ group :test do
 end
 
 gem 'devise'
+
+
 # PostgreSQL → 本番用
 group :production do
   gem 'pg'
