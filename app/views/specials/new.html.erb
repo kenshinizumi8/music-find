@@ -1,0 +1,50 @@
+<h1>プレイリスト投稿</h1>
+
+<%= form_for @special do |f| %>
+    <div>
+        <%= f.label :name, "プレイリスト名" %>
+        <%= f.text_field :name %>
+    </div>
+
+    <div>
+        <%= f.label :about, "プレイリスト内のアーティスト" %>
+        <%= f.text_area :about %>
+    </div>
+
+    <div>
+        <%= f.label :link, "Spotifyリンク" %>
+        <%= f.text_field :link %>
+    </div>
+
+    <div>
+        <%= f.label :image, "プレイリストの説明" %>
+        <%= f.text_area :image %>
+    </div>
+
+    <div class='form-group'>
+    <p>ジャンル</p>
+        <%= f.collection_check_boxes(:tag_ids, @genre_tags, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+    </div>
+
+    <div class='form-group'>
+    <p>プレイリストの雰囲気</p>
+        <%= f.collection_check_boxes(:tag_ids, @mood_tags, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+    </div>
+    <%= f.submit "投稿する" %>
+
+    <%= link_to "特集一覧に戻る", specials_path %>
+<% end %>

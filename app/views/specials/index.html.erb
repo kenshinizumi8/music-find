@@ -1,0 +1,65 @@
+<h1>特集一覧</h1>
+
+<% if user_signed_in? && current_user.admin? %>
+    <%= link_to "新規投稿", new_special_path %>
+<% end %>
+
+<%= link_to "投稿一覧に戻る", tweets_path %>
+
+
+<h3>タグで検索</h3>
+<%= form_tag({controller:"specials",action:"index"}, method: :get) do %>
+   <br>＜ジャンル＞ 
+<% @genre_tags.each do |t| %>
+<%= check_box_tag "tag_ids[#{t.name}]", 1 %>
+<%= t.name %>
+<% end %>
+    <br>＜プレイリストの雰囲気＞ 
+<% @mood_tags.each do |t| %>
+<%= check_box_tag "tag_ids[#{t.name}]", 1 %>
+<%= t.name %>
+<% end %>
+
+    <%= submit_tag '検索' %>
+    <%= link_to "特集一覧", specials_path %>
+<% end %>
+
+<h3>キーワードで検索</h3>
+ <%= form_tag({controller:"specials",action:"index"}, method: :get) do %>
+   <%= text_field_tag :search %>
+   <%= submit_tag '検索する'  %>
+   <%= link_to "特集一覧", specials_path %>
+<% end %>
+
+<% @specials.each do |t| %>
+    <div>
+        <p>
+        投稿者：<%= t.user.username %>
+        </p>
+        <h2><%= t.name %></h2>
+
+        <p><%= t.about %></p>
+        
+        <p><%= t.image %></p>
+
+        <% playlist_id = t.link.split("/playlist/")[1]&.split("?")&.first %>
+
+        <% if playlist_id.present? %>
+            <iframe
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/playlist/<%= playlist_id %>"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+
+            <p><%= link_to "Spotifyで開く", t.link, target: "_blank", rel: "noopener" %></p>
+        <% else %>
+            <p>Spotifyのプレイリストリンクを入力してください</p>
+        <% end %>
+    </div>
+
+     <%= link_to "詳細", special_path(t.id) %>
+<% end %>

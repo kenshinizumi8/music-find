@@ -1,0 +1,32 @@
+
+<div class="tweet">
+
+ <p class="username">
+  <%= @tweet.user.username %>
+ </p>
+    <p><%= @tweet.name %></p>
+  <p><%= @tweet.about %></p>
+  <p><%= @tweet.image %></p>
+  <% playlist_id = @tweet.link.split("/playlist/")[1].split("?")[0] rescue nil %>
+      <% if playlist_id %>
+        <iframe
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/playlist/<%= playlist_id %>"
+          width="100%"
+          height="152"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe> 
+      <% end %>
+  <p><%= @tweet.created_at %></p>
+</div>
+
+<% @tweet.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>
+<% if user_signed_in? && current_user.id == @tweet.user_id %>
+ <%= link_to "編集する", edit_tweet_path(@tweet.id) %> 
+ <%= button_to "削除する", tweet_path, method: :delete %>
+<% end %> 
+<%= link_to "Tweet一覧に戻る", tweets_path %>
